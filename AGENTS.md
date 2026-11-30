@@ -19,6 +19,6 @@ Guidelines for writing quickstarts in this repo.
 - The examples in this repository are intended to be regularized and templated. Avoid including arbitrary additional examples or details.
 - Notice that many for many of the databases covered in these quickstarts, the database does not have a dedicated ADBC driver, but instead uses the driver for another database that it is wire-protocol-compatible with (often PostgreSQL, Flight SQL, or MySQL).
 - When adding a set of quickstarts for a new database:
-- Identify the most similar database that is already present in the quickstarts, and follow its examples.
-- Ensure that all differences between each newly added example and the same-language example for the most similar database are explainable by the fact that they cover two different databases.
-- Ensure that there are no inconsistencies between the different-language examples covering this new database that do not match the differences between the different-language examples covering the most similar database.
+  - Identify the most similar database that is already present in the quickstarts, and follow its examples.
+  - Ensure that all differences between each newly added example and the same-language example for the most similar database are explainable by the fact that they cover two different databases.
+  - Ensure that there are no inconsistencies between the different-language examples covering this new database that do not match the differences between the different-language examples covering the most similar database.
