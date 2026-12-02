@@ -1,4 +1,8 @@
 {
+  "athena": {
+    "name": "Amazon Athena",
+    "parent": null
+  },
   "bigquery": {
     "name": "Google BigQuery",
     "parent": null

@@ -15,6 +15,7 @@
 [workspace]
 resolver = "3"
 members = [
+    "athena",
     "bigquery",
     "cassandra",
     "chdb",
