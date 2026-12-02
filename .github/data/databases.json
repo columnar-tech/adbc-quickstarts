@@ -136,6 +136,10 @@
     "name": "Quack",
     "parent": null
   },
+  "questdb": {
+    "name": "QuestDB",
+    "parent": "postgresql"
+  },
   "redshift": {
     "name": "Amazon Redshift",
     "parent": null
