@@ -35,6 +35,7 @@ Any open source tool or vendor product that implements PostgreSQL frontend/backe
 - [ParadeDB](./paradedb)
 - [PolarDB for PostgreSQL](./polardb-pg)
 - [PostgreSQL](./postgresql)
+- [QuestDB](./questdb)
 - [Supabase](./supabase)
 - [TimescaleDB](./timescaledb)
 - [Yellowbrick](./yellowbrick)
