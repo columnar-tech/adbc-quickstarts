@@ -89,7 +89,7 @@ limitations under the License.
 2. Start a [Materialize Emulator](https://materialize.com/docs/get-started/install-materialize-emulator/) instance:
 
     ```sh
-    docker run -d --rm --name materialize -p 127.0.0.1:6875:6875 materialize/materialized:latest
+    docker run -d --rm --name materialize -p 127.0.0.1:6874:6874 -p 127.0.0.1:6875:6875 -p 127.0.0.1:6876:6876 -p 127.0.0.1:6877:6877 materialize/materialized:latest
     ```
 
 3. Wait until this command prints `ready`:
