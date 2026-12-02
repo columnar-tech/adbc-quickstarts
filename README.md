@@ -43,6 +43,7 @@ Simple examples showing how to use ADBC to connect, run a query, and return the 
 
 ## Source systems covered
 
+- [Amazon Athena](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/athena)
 - [Google BigQuery](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/bigquery)
 - [Apache Cassandra](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/cassandra)
 - [chDB](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/chdb)

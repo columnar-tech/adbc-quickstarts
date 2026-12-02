@@ -26,6 +26,7 @@ Simple R examples showing how to use ADBC to connect, run a query, and return th
 
 ## Source systems covered
 
+- [Amazon Athena](./athena)
 - [Google BigQuery](./bigquery)
 - [Apache Cassandra](./cassandra)
 - [chDB](./chdb)
