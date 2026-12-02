@@ -34,7 +34,7 @@ limitations under the License.
 2. Start a QuestDB instance:
 
     ```sh
-    docker run -d --rm --name questdb -p 9000:9000 -p 8812:8812 -p 9003:9003 questdb/questdb:10.2.0
+    docker run -d --rm --name docker_questdb -p 9000:9000 -p 8812:8812 -p 9003:9003 questdb/questdb:10.2.0
     ```
 
 ### Connect to QuestDB
@@ -82,5 +82,5 @@ limitations under the License.
 2. Stop the Docker container running QuestDB:
 
     ```sh
-    docker stop questdb
+    docker stop docker_questdb
     ```

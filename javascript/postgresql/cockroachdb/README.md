@@ -62,7 +62,7 @@ limitations under the License.
 1. Customize the script `main.js` as needed
    - Change the connection arguments in `databaseOptions`
      - Format `uri` according to the [connection URI format used by PostgreSQL](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING-URIS), or keep it as is
-   - If you changed which database you're connecting to, also change the SQL SELECT statement in `conn.query()`
+   - If you changed which database you're connecting to, also change the SQL SELECT statement in `stmt.setSqlQuery()`
 
 1. Run the script:
 

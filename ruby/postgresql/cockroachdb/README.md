@@ -107,7 +107,7 @@ limitations under the License.
 2. Customize the Ruby script `main.rb` as needed
     - Change the connection arguments in `database.set_option()`
         - Format `uri` according to the [connection URI format used by PostgreSQL](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING-URIS), or keep it as is
-    - If you changed which database you're connecting to, also change the SQL SELECT statement in `connection.query()`
+    - If you changed which database you're connecting to, also change the SQL SELECT statement assigned to `statement.sql_query`
 
 3. Run the Ruby script:
 

@@ -55,7 +55,8 @@ int main() {
   CHECK_ADBC(AdbcDatabaseSetOption(&database, "driver", "postgresql", &error));
   CHECK_ADBC(AdbcDatabaseSetOption(&database, "uri",
                                    "postgresql://admin:quest@localhost:8812/qdb", &error));
-  CHECK_ADBC(AdbcDatabaseSetOption(&database, "adbc.postgresql.type_resolver_mode", "builtin", &error));
+  CHECK_ADBC(AdbcDatabaseSetOption(
+      &database, "adbc.postgresql.type_resolver_mode", "builtin", &error));
   CHECK_ADBC(AdbcDriverManagerDatabaseSetLoadFlags(
       &database, ADBC_LOAD_FLAG_DEFAULT, &error));
   CHECK_ADBC(AdbcDatabaseInit(&database, &error));

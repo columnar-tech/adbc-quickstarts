@@ -32,7 +32,10 @@ adbc_statement_set_options(
 )
 adbc_statement_set_sql_query(stmt, "SELECT version()")
 
-adbc_statement_execute_query(stmt) |>
+stream <- nanoarrow::nanoarrow_allocate_array_stream()
+invisible(adbc_statement_execute_query(stmt, stream))
+
+stream |>
   tibble::as_tibble() # or:
 # arrow::as_arrow_table() # to keep result in Arrow format
 # arrow::as_record_batch_reader() # for larger results
