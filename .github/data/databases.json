@@ -164,6 +164,10 @@
     "name": "Apache Spark",
     "parent": null
   },
+  "spiceai": {
+    "name": "Spice.ai",
+    "parent": "flightsql"
+  },
   "sqlite": {
     "name": "SQLite",
     "parent": null
