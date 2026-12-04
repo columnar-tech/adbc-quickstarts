@@ -60,6 +60,7 @@ Simple examples showing how to use ADBC to connect, run a query, and return the 
   - [Dremio](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/dremio)
   - [InfluxDB](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/influxdb)
   - [Sail](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/sail)
+  - [Spice.ai](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/spiceai)
   - [StarRocks](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/starrocks)
 - [MariaDB](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/mariadb)
 - [MotherDuck](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/motherduck)

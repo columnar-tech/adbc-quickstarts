@@ -33,6 +33,7 @@ Any open source tool or vendor product that implements Arrow Flight SQL should w
 - [Dremio](./dremio)
 - [InfluxDB](./influxdb)
 - [Sail](./sail)
+- [Spice.ai](./spiceai)
 - [StarRocks](./starrocks)
 
 ## Instructions
