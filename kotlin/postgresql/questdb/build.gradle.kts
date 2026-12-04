@@ -22,10 +22,11 @@ dependencies {
 
 application {
     mainClass.set("MainKt")
+    // Arrow needs access to java.nio internals, plus a few flags that only exist on
+    // newer JDKs to silence warnings about native access and sun.misc.Unsafe.
+    val jdkVersion = JavaVersion.current()
     applicationDefaultJvmArgs =
-        listOf(
-            "--add-opens=java.base/java.nio=ALL-UNNAMED",
-            "--enable-native-access=ALL-UNNAMED",
-            "--sun-misc-unsafe-memory-access=allow",
-        )
+        listOf("--add-opens=java.base/java.nio=ALL-UNNAMED") +
+        (if (jdkVersion >= JavaVersion.VERSION_22) listOf("--enable-native-access=ALL-UNNAMED") else emptyList()) +
+        (if (jdkVersion >= JavaVersion.VERSION_23) listOf("--sun-misc-unsafe-memory-access=allow") else emptyList())
 }
