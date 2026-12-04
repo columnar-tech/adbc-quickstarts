@@ -152,6 +152,10 @@
     "name": "Amazon Redshift",
     "parent": null
   },
+  "risingwave": {
+    "name": "RisingWave",
+    "parent": "postgresql"
+  },
   "singlestore": {
     "name": "SingleStore",
     "parent": null
