@@ -65,6 +65,7 @@ Simple Rust examples showing how to use ADBC to connect, run a query, and return
   - [PolarDB for PostgreSQL](./postgresql/polardb-pg)
   - [PostgreSQL](./postgresql/postgresql)
   - [QuestDB](./postgresql/questdb)
+  - [RisingWave](./postgresql/risingwave)
   - [Supabase](./postgresql/supabase)
   - [TimescaleDB](./postgresql/timescaledb)
   - [Yellowbrick](./postgresql/yellowbrick)

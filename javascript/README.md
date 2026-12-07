@@ -68,6 +68,7 @@ Simple JavaScript examples showing how to use ADBC to connect, run a query, and 
   - [PolarDB for PostgreSQL](./postgresql/polardb-pg)
   - [PostgreSQL](./postgresql/postgresql)
   - [QuestDB](./postgresql/questdb)
+  - [RisingWave](./postgresql/risingwave)
   - [Supabase](./postgresql/supabase)
   - [TimescaleDB](./postgresql/timescaledb)
   - [Yellowbrick](./postgresql/yellowbrick)

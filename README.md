@@ -82,6 +82,7 @@ Simple examples showing how to use ADBC to connect, run a query, and return the 
   - [PolarDB for PostgreSQL](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/polardb-pg)
   - [PostgreSQL](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/postgresql)
   - [QuestDB](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/questdb)
+  - [RisingWave](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/risingwave)
   - [Supabase](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/supabase)
   - [TimescaleDB](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/timescaledb)
   - [Yellowbrick](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/yellowbrick)
