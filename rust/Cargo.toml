@@ -19,7 +19,7 @@ members = [
     "bigquery",
     "cassandra",
     "chdb",
-    "clickhouse",
+    "clickhouse/*",
     "databricks",
     "datafusion",
     "db2",
