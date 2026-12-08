@@ -30,6 +30,10 @@
     "protocol_description": "This directory contains examples showing how to use ADBC to connect {language} applications to systems that support the [ClickHouse HTTP interface](https://clickhouse.com/docs/interfaces/http).",
     "source_systems_intro": "The following examples use the ClickHouse ADBC driver."
   },
+  "clickhouse-cloud": {
+    "name": "ClickHouse Cloud",
+    "parent": "clickhouse"
+  },
   "cockroachdb": {
     "name": "CockroachDB",
     "parent": "postgresql"

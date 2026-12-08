@@ -29,6 +29,7 @@ This directory contains examples showing how to use ADBC to connect R applicatio
 The following examples use the ClickHouse ADBC driver.
 
 - [ClickHouse](./clickhouse)
+- [ClickHouse Cloud](./clickhouse-cloud)
 - [ObsessionDB](./obsessiondb)
 
 ## Instructions
