@@ -35,6 +35,7 @@ Any open source tool or vendor product that implements Arrow Flight SQL should w
 - [Sail](./sail)
 - [Spice.ai](./spiceai)
 - [StarRocks](./starrocks)
+- [XTDB](./xtdb)
 
 ## Instructions
 
