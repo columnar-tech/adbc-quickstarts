@@ -35,6 +35,7 @@ Simple JavaScript examples showing how to use ADBC to connect, run a query, and 
 - [chDB](./chdb)
 - [ClickHouse-compatible systems](./clickhouse)
   - [ClickHouse](./clickhouse/clickhouse)
+  - [ClickHouse Cloud](./clickhouse/clickhouse-cloud)
   - [ObsessionDB](./clickhouse/obsessiondb)
 - [Databricks](./databricks)
 - [DataFusion](./datafusion)
