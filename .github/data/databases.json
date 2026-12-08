@@ -25,7 +25,10 @@
   },
   "clickhouse": {
     "name": "ClickHouse",
-    "parent": null
+    "parent": "clickhouse",
+    "display_name_when_parent": "ClickHouse-compatible systems",
+    "protocol_description": "This directory contains examples showing how to use ADBC to connect {language} applications to systems that support the [ClickHouse HTTP interface](https://clickhouse.com/docs/interfaces/http).",
+    "source_systems_intro": "The following examples use the ClickHouse ADBC driver."
   },
   "cockroachdb": {
     "name": "CockroachDB",
@@ -112,6 +115,10 @@
   "neon": {
     "name": "Neon",
     "parent": "postgresql"
+  },
+  "obsessiondb": {
+    "name": "ObsessionDB",
+    "parent": "clickhouse"
   },
   "oceanbase": {
     "name": "OceanBase Database",

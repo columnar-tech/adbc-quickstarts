@@ -47,7 +47,9 @@ Simple examples showing how to use ADBC to connect, run a query, and return the 
 - [Google BigQuery](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/bigquery)
 - [Apache Cassandra](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/cassandra)
 - [chDB](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/chdb)
-- [ClickHouse](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/clickhouse)
+- ClickHouse-compatible systems
+  - [ClickHouse](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/clickhouse)
+  - [ObsessionDB](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/obsessiondb)
 - [Databricks](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/databricks)
 - [DataFusion](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/datafusion)
 - [IBM Db2](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/db2)
