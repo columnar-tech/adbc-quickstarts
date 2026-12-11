@@ -32,18 +32,19 @@ This example uses [SpurDB](https://github.com/onehouseinc/SpurDB/), an open-sour
 
 ### Set up SpurDB
 
-1. [Install Rust and Cargo](https://rustup.rs/)
+1. [Install Docker](https://docs.docker.com/get-started/get-docker/)
 
-1. Install the SpurDB binary:
+1. Build the SpurDB 0.1.0 image from the upstream Dockerfile.
 
    ```sh
-   cargo install spurdb
+   docker build --target runtime -t spurdb \
+     https://github.com/onehouseinc/SpurDB.git#575bcb7c470cb3c21fb4689136ad403ff2ce543a
    ```
 
-1. Start the SpurDB server:
+1. Start the SpurDB server.
 
    ```sh
-   spurdb start-server --storage-path ./spurdb-data > spurdb.log 2>&1 & sleep 5
+   docker run -d --rm --name spurdb -p 127.0.0.1:8815:8815 spurdb
    ```
 
 ### Connect to SpurDB
@@ -87,14 +88,8 @@ This example uses [SpurDB](https://github.com/onehouseinc/SpurDB/), an open-sour
 
 ### Clean up
 
-1. Stop the SpurDB server:
+Stop the Docker container running SpurDB.
 
-   ```sh
-   pkill spurdb
-   ```
-
-1. Delete the SpurDB data, cache, and logs:
-
-   ```sh
-   rm -rf spurdb-data spurdb-read-cache spurdb.log
-   ```
+```sh
+docker stop spurdb
+```
