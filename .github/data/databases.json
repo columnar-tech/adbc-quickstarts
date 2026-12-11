@@ -183,6 +183,10 @@
     "name": "Spice.ai",
     "parent": "flightsql"
   },
+  "spurdb": {
+    "name": "SpurDB",
+    "parent": "flightsql"
+  },
   "sqlite": {
     "name": "SQLite",
     "parent": null
