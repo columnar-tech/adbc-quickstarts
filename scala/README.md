@@ -40,6 +40,7 @@ Simple Scala examples showing how to use ADBC to connect, run a query, and retur
 - [Apache Druid](./druid)
 - [DuckDB](./duckdb)
 - [Exasol](./exasol)
+- [Firebolt](./firebolt)
 - [Apache Arrow Flight SQL-compatible systems](./flightsql)
   - [Deephaven](./flightsql/deephaven)
   - [Apache Doris](./flightsql/doris)

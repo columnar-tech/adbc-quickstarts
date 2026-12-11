@@ -26,6 +26,7 @@ members = [
     "druid",
     "duckdb",
     "exasol",
+    "firebolt",
     "flightsql/*",
     "mariadb",
     "motherduck",
