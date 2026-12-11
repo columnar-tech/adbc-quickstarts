@@ -47,6 +47,7 @@ Simple Scala examples showing how to use ADBC to connect, run a query, and retur
   - [InfluxDB](./flightsql/influxdb)
   - [Sail](./flightsql/sail)
   - [Spice.ai](./flightsql/spiceai)
+  - [SpurDB](./flightsql/spurdb)
   - [StarRocks](./flightsql/starrocks)
 - [MariaDB](./mariadb)
 - [MotherDuck](./motherduck)
