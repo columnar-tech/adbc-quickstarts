@@ -25,6 +25,7 @@ with (
         db_kwargs={
             "uri": "grpc://localhost:8815",
         },
+        autocommit=True,
     ) as con,
     con.cursor() as cursor,
 ):
