@@ -167,6 +167,10 @@
     "name": "RisingWave",
     "parent": "postgresql"
   },
+  "singdata": {
+    "name": "SingData",
+    "parent": null
+  },
   "singlestore": {
     "name": "SingleStore",
     "parent": null

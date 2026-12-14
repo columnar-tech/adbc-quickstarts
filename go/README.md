@@ -77,6 +77,7 @@ Simple Go examples showing how to use ADBC to connect, run a query, and return t
 - [Presto](./presto)
 - [Quack](./quack)
 - [Amazon Redshift](./redshift)
+- [SingData](./singdata)
 - [SingleStore](./singlestore)
 - [Snowflake](./snowflake)
 - [Apache Spark](./spark)

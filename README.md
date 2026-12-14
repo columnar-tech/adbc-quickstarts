@@ -94,6 +94,7 @@ Simple examples showing how to use ADBC to connect, run a query, and return the 
 - [Presto](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/presto)
 - [Quack](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/quack)
 - [Amazon Redshift](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/redshift)
+- [SingData](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/singdata)
 - [SingleStore](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/singlestore)
 - [Snowflake](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/snowflake)
 - [Apache Spark](https://github.com/columnar-tech/adbc-quickstarts/tree/by-database/spark)

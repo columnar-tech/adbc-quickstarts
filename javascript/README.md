@@ -80,6 +80,7 @@ Simple JavaScript examples showing how to use ADBC to connect, run a query, and 
 - [Presto](./presto)
 - [Quack](./quack)
 - [Amazon Redshift](./redshift)
+- [SingData](./singdata)
 - [SingleStore](./singlestore)
 - [Snowflake](./snowflake)
 - [Apache Spark](./spark)
