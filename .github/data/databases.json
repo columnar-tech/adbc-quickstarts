@@ -155,6 +155,10 @@
     "name": "Quack",
     "parent": null
   },
+  "quixote": {
+    "name": "Quixote",
+    "parent": null
+  },
   "questdb": {
     "name": "QuestDB",
     "parent": "postgresql"
