@@ -79,7 +79,7 @@ This example uses [XTDB](https://xtdb.com/), an immutable SQL database with buil
    # A tibble: 1 × 1
      version
      <chr>
-   1 PostgreSQL 16 (XTDB 2.2.0)
+   1 PostgreSQL 16 (XTDB 2.2.1)
    ```
 
 ### Clean up

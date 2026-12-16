@@ -70,7 +70,7 @@ This example uses [XTDB](https://xtdb.com/), an immutable SQL database with buil
    The output will look something like this:
 
    ```
-   version: PostgreSQL 16 (XTDB 2.2.0)
+   version: PostgreSQL 16 (XTDB 2.2.1)
    ```
 
 ### Clean up
