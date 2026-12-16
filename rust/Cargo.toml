@@ -35,6 +35,7 @@ members = [
     "postgresql/*",
     "presto",
     "quack",
+    "quixote",
     "redshift",
     "singlestore",
     "snowflake",
