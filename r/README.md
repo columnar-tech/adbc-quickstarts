@@ -77,6 +77,7 @@ Simple R examples showing how to use ADBC to connect, run a query, and return th
   - [YugabyteDB](./postgresql/yugabytedb)
 - [Presto](./presto)
 - [Quack](./quack)
+- [Quixote](./quixote)
 - [Amazon Redshift](./redshift)
 - [SingleStore](./singlestore)
 - [Snowflake](./snowflake)
