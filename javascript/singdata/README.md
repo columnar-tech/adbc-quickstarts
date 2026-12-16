@@ -25,23 +25,31 @@ limitations under the License.
 
 2. [Install dbc](https://docs.columnar.tech/dbc/getting_started/installation/)
 
-3. Have a [SingData](https://www.singdata.com/) account with access to a workspace and a virtual cluster. Have the service endpoint, instance, and credentials ready. The preview driver supports Linux and Windows on x86-64 and ARM64, and macOS on Apple Silicon.
+3. Have a [SingData](https://www.singdata.com/) account with access to a workspace and a virtual cluster.
+
+The preview driver supports Linux and Windows on x86-64 and ARM64, and macOS on Apple Silicon.
+
+### Set up SingData
+
+1. Log into SingData Lakehouse Studio. Under **Management → Workspace**, find your workspace and copy its [JDBC connection string](https://www.singdata.com/documents/jdbc-driver).
+
+2. Record the instance name (the first part of the JDBC hostname), the service endpoint (the hostname without the instance name and the following dot), and the workspace name (the URL path without the leading slash). Use the `virtualCluster` value for the virtual cluster name. If the URL does not specify one, use the name of a virtual cluster you can access in that workspace.
 
 ### Connect to SingData
 
-1. Install the SingData ADBC preview driver.
+1. Install the SingData ADBC driver:
 
    ```sh
    dbc install --pre singdata
    ```
 
-2. Install dependencies.
+2. Install dependencies:
 
    ```sh
-   npm --prefix ../.. install
+   npm --prefix .. install
    ```
 
-3. Set the connection details for your service in your shell.
+3. Set the connection details you recorded and your SingData username and password as environment variables:
 
    ```sh
    export SINGDATA_SERVICE='https://<your-service-endpoint>'
@@ -52,21 +60,21 @@ limitations under the License.
    export SINGDATA_PASSWORD='<your-password>'
    ```
 
-4. Run the script.
+4. Run the script:
 
-   **Node.js**
+   **Node.js:**
 
    ```sh
    node main.js
    ```
 
-   **Bun**
+   **Bun:**
 
    ```sh
    bun run main.js
    ```
 
-   **Deno**
+   **Deno:**
 
    ```sh
    deno run --allow-ffi --allow-env main.js

@@ -76,7 +76,7 @@ limitations under the License.
 
    </details>
 
-4. Install Ruby dependencies.
+4. Install Ruby dependencies:
 
    ```sh
    bundle install
@@ -85,28 +85,36 @@ limitations under the License.
    If you have multiple Ruby installations, ensure `ruby` and `bundle` resolve
    to the same installation before running this command.
 
-5. Have a [SingData](https://www.singdata.com/) account with access to a workspace and a virtual cluster. Have the service endpoint, instance, and credentials ready. The preview driver supports Linux and Windows on x86-64 and ARM64, and macOS on Apple Silicon.
+5. Have a [SingData](https://www.singdata.com/) account with access to a workspace and a virtual cluster.
+
+The preview driver supports Linux and Windows on x86-64 and ARM64, and macOS on Apple Silicon.
+
+### Set up SingData
+
+1. Log into SingData Lakehouse Studio. Under **Management → Workspace**, find your workspace and copy its [JDBC connection string](https://www.singdata.com/documents/jdbc-driver).
+
+2. Record the instance name (the first part of the JDBC hostname), the service endpoint (the hostname without the instance name and the following dot), and the workspace name (the URL path without the leading slash). Use the `virtualCluster` value for the virtual cluster name. If the URL does not specify one, use the name of a virtual cluster you can access in that workspace.
 
 ### Connect to SingData
 
-1. Install the SingData ADBC preview driver.
+1. Install the SingData ADBC driver:
 
     ```sh
     dbc install --level user --pre singdata
     ```
 
-2. Set the connection details for your service in your shell.
+2. Set the connection details you recorded and your SingData username and password as environment variables:
 
     ```sh
-   export SINGDATA_SERVICE='https://<your-service-endpoint>'
-   export SINGDATA_WORKSPACE='<your-workspace>'
-   export SINGDATA_INSTANCE='<your-instance>'
-   export SINGDATA_VCLUSTER='<your-virtual-cluster>'
-   export SINGDATA_USERNAME='<your-username>'
-   export SINGDATA_PASSWORD='<your-password>'
+    export SINGDATA_SERVICE='https://<your-service-endpoint>'
+    export SINGDATA_WORKSPACE='<your-workspace>'
+    export SINGDATA_INSTANCE='<your-instance>'
+    export SINGDATA_VCLUSTER='<your-virtual-cluster>'
+    export SINGDATA_USERNAME='<your-username>'
+    export SINGDATA_PASSWORD='<your-password>'
     ```
 
-3. Run the Ruby script.
+3. Run the Ruby script:
 
     ```sh
     bundle exec ruby main.rb
