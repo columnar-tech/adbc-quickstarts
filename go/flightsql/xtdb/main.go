@@ -26,8 +26,10 @@ func main() {
 	var drv drivermgr.Driver
 
 	db, err := drv.NewDatabase(map[string]string{
-		"driver": "flightsql",
-		"uri":    "grpc://localhost:3000",
+		"driver":   "flightsql",
+		"uri":      "grpc://localhost:3000",
+		"username": "xtdb",
+		"password": "password",
 	})
 	if err != nil {
 		log.Fatal(err)

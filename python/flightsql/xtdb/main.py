@@ -24,6 +24,8 @@ with (
         driver="flightsql",
         db_kwargs={
             "uri": "grpc://localhost:3000",
+            "username": "xtdb",
+            "password": "password",
         },
     ) as con,
     con.cursor() as cursor,

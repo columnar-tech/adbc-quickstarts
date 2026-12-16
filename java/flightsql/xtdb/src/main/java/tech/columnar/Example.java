@@ -34,6 +34,8 @@ public class Example {
     Map<String, Object> params = new HashMap<>();
     JniDriver.PARAM_DRIVER.set(params, "flightsql");
     params.put("uri", "grpc://localhost:3000");
+    params.put("username", "xtdb");
+    params.put("password", "password");
 
     try (BufferAllocator allocator = new RootAllocator();
         AdbcDatabase db =

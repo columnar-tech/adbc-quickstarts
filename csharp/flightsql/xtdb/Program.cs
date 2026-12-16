@@ -23,6 +23,8 @@ using AdbcDriver driver = AdbcDriverManager.FindLoadDriver(
 using AdbcDatabase db = driver.Open(new Dictionary<string, string>
 {
     ["uri"] = "grpc://localhost:3000",
+    ["username"] = "xtdb",
+    ["password"] = "password",
 });
 
 using AdbcConnection conn = db.Connect(null);

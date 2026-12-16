@@ -55,6 +55,10 @@ int main() {
   CHECK_ADBC(AdbcDatabaseSetOption(&database, "driver", "flightsql", &error));
   CHECK_ADBC(AdbcDatabaseSetOption(&database, "uri",
                                    "grpc://localhost:3000", &error));
+  CHECK_ADBC(
+      AdbcDatabaseSetOption(&database, "username", "xtdb", &error));
+  CHECK_ADBC(
+      AdbcDatabaseSetOption(&database, "password", "password", &error));
   CHECK_ADBC(AdbcDriverManagerDatabaseSetLoadFlags(
       &database, ADBC_LOAD_FLAG_DEFAULT, &error));
   CHECK_ADBC(AdbcDatabaseInit(&database, &error));

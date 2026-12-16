@@ -42,7 +42,7 @@ This example uses [XTDB](https://xtdb.com/), an immutable SQL database with buil
 1. Start an XTDB instance:
 
    ```sh
-   docker run -d --rm --name xtdb -p 3000:3000 --pull always ghcr.io/xtdb/xtdb
+   docker run -d --rm --name xtdb -p 3000:3000 -e XTDB_PASSWORD=password --pull always ghcr.io/xtdb/xtdb
    ```
 
    The Flight SQL server is enabled by default in XTDB 2.2.0 and later and listens on port 3000.
@@ -63,7 +63,8 @@ This example uses [XTDB](https://xtdb.com/), an immutable SQL database with buil
 
 1. Customize the R script `main.R` as needed
    - Change the connection arguments in `adbc_database_init()`
-     - `uri` is the URI of your XTDB Flight SQL server. The host and port will depend on your installation (the default port is 3000). The protocol scheme should be `grpc` or `grpc+tcp`. XTDB's Flight SQL server does not support TLS or authentication, so no username or password is needed.
+     - `uri` is the URI of your XTDB Flight SQL server. The host and port will depend on your installation (the default port is 3000). The protocol scheme should be `grpc` or `grpc+tcp`. XTDB's Flight SQL server does not support TLS.
+     - `username` and `password` are the username and password of your XTDB user. With the Docker command above, the username is `xtdb` and the password is the value of `XTDB_PASSWORD`.
    - Change the SQL SELECT statement in `read_adbc()` if desired
 
 1. Run the R script:

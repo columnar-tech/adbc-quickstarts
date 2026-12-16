@@ -18,7 +18,9 @@ drv <- adbc_driver("flightsql")
 
 db <- adbc_database_init(
   drv,
-  uri = "grpc://localhost:3000"
+  uri = "grpc://localhost:3000",
+  username = "xtdb",
+  password = "password"
 )
 
 con <- adbc_connection_init(db)

@@ -24,6 +24,8 @@ fun main() {
     val params = mutableMapOf<String, Any>()
     JniDriver.PARAM_DRIVER.set(params, "flightsql")
     params["uri"] = "grpc://localhost:3000"
+    params["username"] = "xtdb"
+    params["password"] = "password"
 
     RootAllocator().use { allocator ->
         AdbcDriverManager.getInstance().connect(DRIVER_FACTORY, allocator, params).use { db ->

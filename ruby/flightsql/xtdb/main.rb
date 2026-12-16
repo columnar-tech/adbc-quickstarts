@@ -19,6 +19,8 @@ database = ADBC::Database.new
 begin
   database.set_option("driver", "flightsql")
   database.set_option("uri", "grpc://localhost:3000")
+  database.set_option("username", "xtdb")
+  database.set_option("password", "password")
   database.set_load_flags(ADBC::LoadFlags::DEFAULT)
   database.init
 

@@ -28,6 +28,8 @@ private val DriverFactory = "org.apache.arrow.adbc.driver.jni.JniDriverFactory"
   val params = new HashMap[String, Object]()
   JniDriver.PARAM_DRIVER.set(params, "flightsql")
   params.put("uri", "grpc://localhost:3000")
+  params.put("username", "xtdb")
+  params.put("password", "password")
 
   Using.resource(new RootAllocator()) { allocator =>
     Using.resource(AdbcDriverManager.getInstance().connect(DriverFactory, allocator, params)) { db =>

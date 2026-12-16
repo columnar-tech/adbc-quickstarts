@@ -18,6 +18,8 @@ const db = new AdbcDatabase({
   driver: 'flightsql',
   databaseOptions: {
     uri: 'grpc://localhost:3000',
+    username: 'xtdb',
+    password: 'password',
   },
 });
 

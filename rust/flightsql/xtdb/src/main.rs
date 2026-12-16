@@ -28,7 +28,11 @@ fn main() {
     )
     .expect("Failed to load driver");
 
-    let opts = [(OptionDatabase::Uri, "grpc://localhost:3000".into())];
+    let opts = [
+        (OptionDatabase::Uri, "grpc://localhost:3000".into()),
+        (OptionDatabase::Username, "xtdb".into()),
+        (OptionDatabase::Password, "password".into()),
+    ];
     let db = driver
         .new_database_with_opts(opts)
         .expect("Failed to create database handle");
