@@ -49,6 +49,7 @@ Simple R examples showing how to use ADBC to connect, run a query, and return th
   - [Spice.ai](./flightsql/spiceai)
   - [SpurDB](./flightsql/spurdb)
   - [StarRocks](./flightsql/starrocks)
+  - [XTDB](./flightsql/xtdb)
 - [MariaDB](./mariadb)
 - [MotherDuck](./motherduck)
 - [Microsoft SQL Server](./mssql)
