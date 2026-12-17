@@ -37,6 +37,7 @@ members = [
     "quack",
     "quixote",
     "redshift",
+    "singdata",
     "singlestore",
     "snowflake",
     "spark",
