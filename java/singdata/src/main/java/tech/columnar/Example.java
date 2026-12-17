@@ -18,7 +18,6 @@ package tech.columnar;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 import org.apache.arrow.adbc.core.AdbcConnection;
 import org.apache.arrow.adbc.core.AdbcDatabase;
 import org.apache.arrow.adbc.core.AdbcStatement;
@@ -34,18 +33,12 @@ public class Example {
   public static void main(String[] args) throws Exception {
     Map<String, Object> params = new HashMap<>();
     JniDriver.PARAM_DRIVER.set(params, "singdata");
-    params.put("singdata.service",
-        Objects.requireNonNull(System.getenv("SINGDATA_SERVICE"), "SINGDATA_SERVICE"));
-    params.put("singdata.workspace",
-        Objects.requireNonNull(System.getenv("SINGDATA_WORKSPACE"), "SINGDATA_WORKSPACE"));
-    params.put("singdata.instance",
-        Objects.requireNonNull(System.getenv("SINGDATA_INSTANCE"), "SINGDATA_INSTANCE"));
-    params.put("singdata.vcluster",
-        Objects.requireNonNull(System.getenv("SINGDATA_VCLUSTER"), "SINGDATA_VCLUSTER"));
-    params.put("username",
-        Objects.requireNonNull(System.getenv("SINGDATA_USERNAME"), "SINGDATA_USERNAME"));
-    params.put("password",
-        Objects.requireNonNull(System.getenv("SINGDATA_PASSWORD"), "SINGDATA_PASSWORD"));
+    params.put("singdata.service", "https://<service-endpoint>");
+    params.put("singdata.workspace", "<workspace>");
+    params.put("singdata.instance", "<instance>");
+    params.put("singdata.vcluster", "<virtual-cluster>");
+    params.put("username", "<username>");
+    params.put("password", "<password>");
 
     try (BufferAllocator allocator = new RootAllocator();
         AdbcDatabase db =

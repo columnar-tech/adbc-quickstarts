@@ -24,15 +24,13 @@ limitations under the License.
 
 2. [Install dbc](https://docs.columnar.tech/dbc/getting_started/installation/)
 
-3. Have a [SingData](https://www.singdata.com/) account with access to a workspace and a virtual cluster.
-
-The preview driver supports Linux and Windows on x86-64 and ARM64, and macOS on Apple Silicon.
+3. [Create a SingData account](https://www.singdata.com/) or be able to log in to an existing one.
 
 ### Set up SingData
 
-1. Log into SingData Lakehouse Studio. Under **Management → Workspace**, find your workspace and copy its [JDBC connection string](https://www.singdata.com/documents/jdbc-driver).
+1. Log into SingData Lakehouse Studio and locate a workspace and a virtual cluster you can access.
 
-2. Record the instance name (the first part of the JDBC hostname), the service endpoint (the hostname without the instance name and the following dot), and the workspace name (the URL path without the leading slash). Use the `virtualCluster` value for the virtual cluster name. If the URL does not specify one, use the name of a virtual cluster you can access in that workspace.
+2. Under **Management → Workspace**, copy the workspace’s [JDBC connection string](https://www.singdata.com/documents/jdbc-driver). Record the instance name (the first part of the hostname), the service endpoint (the rest of the hostname), and the workspace name (the URL path without the leading slash). Use the `virtualCluster` value for the virtual cluster name. If it is not set, use the name of the virtual cluster you located earlier.
 
 ### Connect to SingData
 
@@ -42,16 +40,11 @@ The preview driver supports Linux and Windows on x86-64 and ARM64, and macOS on 
     dbc install --pre singdata
     ```
 
-2. Set the connection details you recorded and your SingData username and password as environment variables:
-
-    ```sh
-    export SINGDATA_SERVICE='https://<your-service-endpoint>'
-    export SINGDATA_WORKSPACE='<your-workspace>'
-    export SINGDATA_INSTANCE='<your-instance>'
-    export SINGDATA_VCLUSTER='<your-virtual-cluster>'
-    export SINGDATA_USERNAME='<your-username>'
-    export SINGDATA_PASSWORD='<your-password>'
-    ```
+2. Customize the Go program `main.go`:
+    - Change the connection arguments in the `NewDatabase()` call:
+        - Set `singdata.service`, `singdata.workspace`, `singdata.instance`, and `singdata.vcluster` to the values you recorded earlier. Use `https://` before the service endpoint. See the [SingData ADBC driver documentation](https://adbc-drivers.org/drivers/singdata/#connecting) for details.
+        - Replace the `username` and `password` placeholders with your SingData credentials.
+    - Change the SQL SELECT statement in `stmt.SetSqlQuery()`, or keep it as is.
 
 3. Run the Go program:
 
@@ -59,5 +52,3 @@ The preview driver supports Linux and Windows on x86-64 and ARM64, and macOS on 
     go mod tidy
     go run main.go
     ```
-
-    The query `SELECT 42 AS answer` returns one row with the value `42`.

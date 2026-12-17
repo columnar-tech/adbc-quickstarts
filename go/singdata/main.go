@@ -18,7 +18,6 @@ import (
 	"context"
 	"fmt"
 	"log"
-	"os"
 
 	"github.com/apache/arrow-adbc/go/adbc/drivermgr"
 )
@@ -28,12 +27,12 @@ func main() {
 
 	db, err := drv.NewDatabase(map[string]string{
 		"driver":             "singdata",
-		"singdata.service":   os.Getenv("SINGDATA_SERVICE"),
-		"singdata.workspace": os.Getenv("SINGDATA_WORKSPACE"),
-		"singdata.instance":  os.Getenv("SINGDATA_INSTANCE"),
-		"singdata.vcluster":  os.Getenv("SINGDATA_VCLUSTER"),
-		"username":           os.Getenv("SINGDATA_USERNAME"),
-		"password":           os.Getenv("SINGDATA_PASSWORD"),
+		"singdata.service":   "https://<service-endpoint>",
+		"singdata.workspace": "<workspace>",
+		"singdata.instance":  "<instance>",
+		"singdata.vcluster":  "<virtual-cluster>",
+		"username":           "<username>",
+		"password":           "<password>",
 	})
 	if err != nil {
 		log.Fatal(err)

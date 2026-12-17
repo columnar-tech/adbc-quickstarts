@@ -27,12 +27,12 @@ private val DriverFactory = "org.apache.arrow.adbc.driver.jni.JniDriverFactory"
 @main def main(): Unit =
   val params = new HashMap[String, Object]()
   JniDriver.PARAM_DRIVER.set(params, "singdata")
-  params.put("singdata.service", sys.env("SINGDATA_SERVICE"))
-  params.put("singdata.workspace", sys.env("SINGDATA_WORKSPACE"))
-  params.put("singdata.instance", sys.env("SINGDATA_INSTANCE"))
-  params.put("singdata.vcluster", sys.env("SINGDATA_VCLUSTER"))
-  params.put("username", sys.env("SINGDATA_USERNAME"))
-  params.put("password", sys.env("SINGDATA_PASSWORD"))
+  params.put("singdata.service", "https://<service-endpoint>")
+  params.put("singdata.workspace", "<workspace>")
+  params.put("singdata.instance", "<instance>")
+  params.put("singdata.vcluster", "<virtual-cluster>")
+  params.put("username", "<username>")
+  params.put("password", "<password>")
 
   Using.resource(new RootAllocator()) { allocator =>
     Using.resource(AdbcDriverManager.getInstance().connect(DriverFactory, allocator, params)) { db =>

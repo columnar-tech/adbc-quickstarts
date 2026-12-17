@@ -12,18 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { env } from 'node:process';
 import { AdbcDatabase } from '@apache-arrow/adbc-driver-manager';
 
 const db = new AdbcDatabase({
   driver: 'singdata',
   databaseOptions: {
-    'singdata.service': env.SINGDATA_SERVICE,
-    'singdata.workspace': env.SINGDATA_WORKSPACE,
-    'singdata.instance': env.SINGDATA_INSTANCE,
-    'singdata.vcluster': env.SINGDATA_VCLUSTER,
-    username: env.SINGDATA_USERNAME,
-    password: env.SINGDATA_PASSWORD,
+    'singdata.service': 'https://<service-endpoint>',
+    'singdata.workspace': '<workspace>',
+    'singdata.instance': '<instance>',
+    'singdata.vcluster': '<virtual-cluster>',
+    username: '<username>',
+    password: '<password>',
   },
 });
 

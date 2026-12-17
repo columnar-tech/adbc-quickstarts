@@ -23,17 +23,15 @@ limitations under the License.
 1. [Install Node.js](https://nodejs.org/) (version 22 or later)
    - Alternatively, you can use [Bun](https://bun.sh/) or [Deno](https://deno.com/)
 
-2. [Install dbc](https://docs.columnar.tech/dbc/getting_started/installation/)
+1. [Install dbc](https://docs.columnar.tech/dbc/getting_started/installation/)
 
-3. Have a [SingData](https://www.singdata.com/) account with access to a workspace and a virtual cluster.
-
-The preview driver supports Linux and Windows on x86-64 and ARM64, and macOS on Apple Silicon.
+1. [Create a SingData account](https://www.singdata.com/) or be able to log in to an existing one
 
 ### Set up SingData
 
-1. Log into SingData Lakehouse Studio. Under **Management → Workspace**, find your workspace and copy its [JDBC connection string](https://www.singdata.com/documents/jdbc-driver).
+1. Log into SingData Lakehouse Studio and locate a workspace and a virtual cluster you can access.
 
-2. Record the instance name (the first part of the JDBC hostname), the service endpoint (the hostname without the instance name and the following dot), and the workspace name (the URL path without the leading slash). Use the `virtualCluster` value for the virtual cluster name. If the URL does not specify one, use the name of a virtual cluster you can access in that workspace.
+1. Under **Management → Workspace**, copy the workspace’s [JDBC connection string](https://www.singdata.com/documents/jdbc-driver). Record the instance name (the first part of the hostname), the service endpoint (the rest of the hostname), and the workspace name (the URL path without the leading slash). Use the `virtualCluster` value for the virtual cluster name. If it is not set, use the name of the virtual cluster you located earlier.
 
 ### Connect to SingData
 
@@ -43,24 +41,19 @@ The preview driver supports Linux and Windows on x86-64 and ARM64, and macOS on 
    dbc install --pre singdata
    ```
 
-2. Install dependencies:
+1. Install dependencies:
 
    ```sh
    npm --prefix .. install
    ```
 
-3. Set the connection details you recorded and your SingData username and password as environment variables:
+1. Customize the script `main.js`:
+   - Change the connection arguments in `databaseOptions`:
+     - Set `singdata.service`, `singdata.workspace`, `singdata.instance`, and `singdata.vcluster` to the values you recorded earlier. Use `https://` before the service endpoint. See the [SingData ADBC driver documentation](https://adbc-drivers.org/drivers/singdata/#connecting) for details.
+     - Replace the `username` and `password` placeholders with your SingData credentials.
+   - Change the SQL SELECT statement in `conn.query()`, or keep it as is
 
-   ```sh
-   export SINGDATA_SERVICE='https://<your-service-endpoint>'
-   export SINGDATA_WORKSPACE='<your-workspace>'
-   export SINGDATA_INSTANCE='<your-instance>'
-   export SINGDATA_VCLUSTER='<your-virtual-cluster>'
-   export SINGDATA_USERNAME='<your-username>'
-   export SINGDATA_PASSWORD='<your-password>'
-   ```
-
-4. Run the script:
+1. Run the script:
 
    **Node.js:**
 
@@ -79,5 +72,3 @@ The preview driver supports Linux and Windows on x86-64 and ARM64, and macOS on 
    ```sh
    deno run --allow-ffi --allow-env main.js
    ```
-
-   The query `SELECT 42 AS answer` returns one row with the value `42`.

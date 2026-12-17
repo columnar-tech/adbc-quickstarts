@@ -23,12 +23,12 @@ private const val DRIVER_FACTORY = "org.apache.arrow.adbc.driver.jni.JniDriverFa
 fun main() {
     val params = mutableMapOf<String, Any>()
     JniDriver.PARAM_DRIVER.set(params, "singdata")
-    params["singdata.service"] = checkNotNull(System.getenv("SINGDATA_SERVICE")) { "SINGDATA_SERVICE is required" }
-    params["singdata.workspace"] = checkNotNull(System.getenv("SINGDATA_WORKSPACE")) { "SINGDATA_WORKSPACE is required" }
-    params["singdata.instance"] = checkNotNull(System.getenv("SINGDATA_INSTANCE")) { "SINGDATA_INSTANCE is required" }
-    params["singdata.vcluster"] = checkNotNull(System.getenv("SINGDATA_VCLUSTER")) { "SINGDATA_VCLUSTER is required" }
-    params["username"] = checkNotNull(System.getenv("SINGDATA_USERNAME")) { "SINGDATA_USERNAME is required" }
-    params["password"] = checkNotNull(System.getenv("SINGDATA_PASSWORD")) { "SINGDATA_PASSWORD is required" }
+    params["singdata.service"] = "https://<service-endpoint>"
+    params["singdata.workspace"] = "<workspace>"
+    params["singdata.instance"] = "<instance>"
+    params["singdata.vcluster"] = "<virtual-cluster>"
+    params["username"] = "<username>"
+    params["password"] = "<password>"
 
     RootAllocator().use { allocator ->
         AdbcDriverManager.getInstance().connect(DRIVER_FACTORY, allocator, params).use { db ->

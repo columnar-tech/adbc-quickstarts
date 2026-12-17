@@ -12,8 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-use std::env::var;
-
 use adbc_core::options::{AdbcVersion, OptionDatabase};
 use adbc_core::{Connection, Database, Driver, LOAD_FLAG_DEFAULT, Statement};
 use adbc_driver_manager::ManagedDriver;
@@ -33,41 +31,24 @@ fn main() {
     let opts = [
         (
             OptionDatabase::Other("singdata.service".into()),
-            var("SINGDATA_SERVICE")
-                .expect("SINGDATA_SERVICE is required")
-                .into(),
+            "https://<service-endpoint>".into(),
         ),
         (
             OptionDatabase::Other("singdata.workspace".into()),
-            var("SINGDATA_WORKSPACE")
-                .expect("SINGDATA_WORKSPACE is required")
-                .into(),
+            "<workspace>".into(),
         ),
         (
             OptionDatabase::Other("singdata.instance".into()),
-            var("SINGDATA_INSTANCE")
-                .expect("SINGDATA_INSTANCE is required")
-                .into(),
+            "<instance>".into(),
         ),
         (
             OptionDatabase::Other("singdata.vcluster".into()),
-            var("SINGDATA_VCLUSTER")
-                .expect("SINGDATA_VCLUSTER is required")
-                .into(),
+            "<virtual-cluster>".into(),
         ),
-        (
-            OptionDatabase::Username,
-            var("SINGDATA_USERNAME")
-                .expect("SINGDATA_USERNAME is required")
-                .into(),
-        ),
-        (
-            OptionDatabase::Password,
-            var("SINGDATA_PASSWORD")
-                .expect("SINGDATA_PASSWORD is required")
-                .into(),
-        ),
+        (OptionDatabase::Username, "<username>".into()),
+        (OptionDatabase::Password, "<password>".into()),
     ];
+
     let db = driver
         .new_database_with_opts(opts)
         .expect("Failed to create database handle");

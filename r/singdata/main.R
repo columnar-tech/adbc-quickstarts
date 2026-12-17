@@ -18,12 +18,12 @@ drv <- adbc_driver("singdata")
 
 db <- adbc_database_init(
   drv,
-  singdata.service = Sys.getenv("SINGDATA_SERVICE"),
-  singdata.workspace = Sys.getenv("SINGDATA_WORKSPACE"),
-  singdata.instance = Sys.getenv("SINGDATA_INSTANCE"),
-  singdata.vcluster = Sys.getenv("SINGDATA_VCLUSTER"),
-  username = Sys.getenv("SINGDATA_USERNAME"),
-  password = Sys.getenv("SINGDATA_PASSWORD")
+  singdata.service = "https://<service-endpoint>",
+  singdata.workspace = "<workspace>",
+  singdata.instance = "<instance>",
+  singdata.vcluster = "<virtual-cluster>",
+  username = "<username>",
+  password = "<password>"
 )
 
 con <- adbc_connection_init(db)

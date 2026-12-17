@@ -18,12 +18,12 @@ database = ADBC::Database.new
 
 begin
   database.set_option("driver", "singdata")
-  database.set_option("singdata.service", ENV.fetch("SINGDATA_SERVICE"))
-  database.set_option("singdata.workspace", ENV.fetch("SINGDATA_WORKSPACE"))
-  database.set_option("singdata.instance", ENV.fetch("SINGDATA_INSTANCE"))
-  database.set_option("singdata.vcluster", ENV.fetch("SINGDATA_VCLUSTER"))
-  database.set_option("username", ENV.fetch("SINGDATA_USERNAME"))
-  database.set_option("password", ENV.fetch("SINGDATA_PASSWORD"))
+  database.set_option("singdata.service", "https://<service-endpoint>")
+  database.set_option("singdata.workspace", "<workspace>")
+  database.set_option("singdata.instance", "<instance>")
+  database.set_option("singdata.vcluster", "<virtual-cluster>")
+  database.set_option("username", "<username>")
+  database.set_option("password", "<password>")
   database.set_load_flags(ADBC::LoadFlags::DEFAULT)
   database.init
 

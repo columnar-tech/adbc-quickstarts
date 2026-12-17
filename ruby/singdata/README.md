@@ -24,7 +24,7 @@ limitations under the License.
 
 2. [Install dbc](https://docs.columnar.tech/dbc/getting_started/installation/)
 
-3. Ensure the native Arrow GLib and ADBC GLib libraries required by `red-adbc`
+1. Ensure the native Arrow GLib and ADBC GLib libraries required by `red-adbc`
    are installed and discoverable. If `bundle install` reports missing `arrow`,
    `arrow-glib`, or `adbc-glib`, use the platform-specific commands below.
 
@@ -33,15 +33,6 @@ limitations under the License.
 
    ```sh
    brew install apache-arrow-glib apache-arrow-adbc-glib
-   ```
-
-   If Ruby reports a missing `.dylib`, check the Homebrew formula named in
-   the error with `brew linkage --test <formula>`. If its dependencies are
-   present but Ruby cannot find Homebrew's libraries, set the search path
-   in the shell where you run the example.
-
-   ```sh
-   export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix)/lib${DYLD_FALLBACK_LIBRARY_PATH:+:$DYLD_FALLBACK_LIBRARY_PATH}"
    ```
 
    </details>
@@ -76,7 +67,7 @@ limitations under the License.
 
    </details>
 
-4. Install Ruby dependencies:
+1. Install Ruby dependencies:
 
    ```sh
    bundle install
@@ -85,15 +76,13 @@ limitations under the License.
    If you have multiple Ruby installations, ensure `ruby` and `bundle` resolve
    to the same installation before running this command.
 
-5. Have a [SingData](https://www.singdata.com/) account with access to a workspace and a virtual cluster.
-
-The preview driver supports Linux and Windows on x86-64 and ARM64, and macOS on Apple Silicon.
+3. [Create a SingData account](https://www.singdata.com/) or be able to log in to an existing one.
 
 ### Set up SingData
 
-1. Log into SingData Lakehouse Studio. Under **Management → Workspace**, find your workspace and copy its [JDBC connection string](https://www.singdata.com/documents/jdbc-driver).
+1. Log into SingData Lakehouse Studio and locate a workspace and a virtual cluster you can access.
 
-2. Record the instance name (the first part of the JDBC hostname), the service endpoint (the hostname without the instance name and the following dot), and the workspace name (the URL path without the leading slash). Use the `virtualCluster` value for the virtual cluster name. If the URL does not specify one, use the name of a virtual cluster you can access in that workspace.
+2. Under **Management → Workspace**, copy the workspace’s [JDBC connection string](https://www.singdata.com/documents/jdbc-driver). Record the instance name (the first part of the hostname), the service endpoint (the rest of the hostname), and the workspace name (the URL path without the leading slash). Use the `virtualCluster` value for the virtual cluster name. If it is not set, use the name of the virtual cluster you located earlier.
 
 ### Connect to SingData
 
@@ -103,21 +92,14 @@ The preview driver supports Linux and Windows on x86-64 and ARM64, and macOS on 
     dbc install --level user --pre singdata
     ```
 
-2. Set the connection details you recorded and your SingData username and password as environment variables:
-
-    ```sh
-    export SINGDATA_SERVICE='https://<your-service-endpoint>'
-    export SINGDATA_WORKSPACE='<your-workspace>'
-    export SINGDATA_INSTANCE='<your-instance>'
-    export SINGDATA_VCLUSTER='<your-virtual-cluster>'
-    export SINGDATA_USERNAME='<your-username>'
-    export SINGDATA_PASSWORD='<your-password>'
-    ```
+2. Customize the Ruby script `main.rb`:
+    - Change the connection arguments in `database.set_option()`:
+        - Set `singdata.service`, `singdata.workspace`, `singdata.instance`, and `singdata.vcluster` to the values you recorded earlier. Use `https://` before the service endpoint. See the [SingData ADBC driver documentation](https://adbc-drivers.org/drivers/singdata/#connecting) for details.
+        - Replace the `username` and `password` placeholders with your SingData credentials.
+    - Change the SQL SELECT statement in `connection.query()`, or keep it as is.
 
 3. Run the Ruby script:
 
     ```sh
     bundle exec ruby main.rb
     ```
-
-    The query `SELECT 42 AS answer` returns one row with the value `42`.

@@ -16,22 +16,18 @@ using Apache.Arrow.Adbc;
 using Apache.Arrow.Adbc.DriverManager;
 using Apache.Arrow.Ipc;
 
-static string RequiredEnv(string name) =>
-    Environment.GetEnvironmentVariable(name) ?? throw new InvalidOperationException($"Set {name}.");
-
 using AdbcDriver driver = AdbcDriverManager.FindLoadDriver(
     "singdata",
-    entrypoint: "AdbcDriverInit",
     loadOptions: AdbcLoadFlags.Default);
 
 using AdbcDatabase db = driver.Open(new Dictionary<string, string>
 {
-    ["singdata.service"] = RequiredEnv("SINGDATA_SERVICE"),
-    ["singdata.workspace"] = RequiredEnv("SINGDATA_WORKSPACE"),
-    ["singdata.instance"] = RequiredEnv("SINGDATA_INSTANCE"),
-    ["singdata.vcluster"] = RequiredEnv("SINGDATA_VCLUSTER"),
-    ["username"] = RequiredEnv("SINGDATA_USERNAME"),
-    ["password"] = RequiredEnv("SINGDATA_PASSWORD"),
+    ["singdata.service"] = "https://<service-endpoint>",
+    ["singdata.workspace"] = "<workspace>",
+    ["singdata.instance"] = "<instance>",
+    ["singdata.vcluster"] = "<virtual-cluster>",
+    ["username"] = "<username>",
+    ["password"] = "<password>",
 });
 
 using AdbcConnection conn = db.Connect(null);

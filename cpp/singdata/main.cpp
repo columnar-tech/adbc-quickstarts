@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// For EXIT_SUCCESS and std::getenv
+// For EXIT_SUCCESS
 #include <cstdlib>
 // For strerror
 #include <cstring>
@@ -47,18 +47,6 @@
   }
 
 int main() {
-  const char *service = std::getenv("SINGDATA_SERVICE");
-  const char *workspace = std::getenv("SINGDATA_WORKSPACE");
-  const char *instance = std::getenv("SINGDATA_INSTANCE");
-  const char *vcluster = std::getenv("SINGDATA_VCLUSTER");
-  const char *username = std::getenv("SINGDATA_USERNAME");
-  const char *password = std::getenv("SINGDATA_PASSWORD");
-  if (!service || !workspace || !instance || !vcluster || !username ||
-      !password) {
-    std::cerr << "Set the SINGDATA_* environment variables." << std::endl;
-    return EXIT_FAILURE;
-  }
-
   AdbcError error = {};
 
   AdbcDatabase database = {};
@@ -66,17 +54,17 @@ int main() {
 
   CHECK_ADBC(AdbcDatabaseSetOption(&database, "driver", "singdata", &error));
   CHECK_ADBC(AdbcDatabaseSetOption(&database, "singdata.service",
-                                   service, &error));
+                                  "https://<service-endpoint>", &error));
   CHECK_ADBC(AdbcDatabaseSetOption(&database, "singdata.workspace",
-                                   workspace, &error));
+                                  "<workspace>", &error));
   CHECK_ADBC(AdbcDatabaseSetOption(&database, "singdata.instance",
-                                   instance, &error));
+                                  "<instance>", &error));
   CHECK_ADBC(AdbcDatabaseSetOption(&database, "singdata.vcluster",
-                                   vcluster, &error));
+                                  "<virtual-cluster>", &error));
   CHECK_ADBC(AdbcDatabaseSetOption(&database, "username",
-                                   username, &error));
+                                  "<username>", &error));
   CHECK_ADBC(AdbcDatabaseSetOption(&database, "password",
-                                   password, &error));
+                                  "<password>", &error));
 
   CHECK_ADBC(AdbcDriverManagerDatabaseSetLoadFlags(
       &database, ADBC_LOAD_FLAG_DEFAULT, &error));
@@ -92,8 +80,7 @@ int main() {
   struct ArrowArrayStream stream = {};
   int64_t rows_affected = -1;
 
-  CHECK_ADBC(AdbcStatementSetSqlQuery(&statement,
-                                      "SELECT 42 AS answer", &error));
+  CHECK_ADBC(AdbcStatementSetSqlQuery(&statement, "SELECT 42 AS answer", &error));
   CHECK_ADBC(
       AdbcStatementExecuteQuery(&statement, &stream, &rows_affected, &error));
 
